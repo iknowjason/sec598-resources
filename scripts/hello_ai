@@ -21,7 +21,7 @@ echo "✓ OPENAI_API_KEY is set"
 
 # Check which endpoint we're using
 if [ -z "$OPENAI_API_BASE" ]; then
-    API_URL="https://api.openai.com/v1/chat/completions"
+    API_URL="https://router.ai.sanslabs.cloud/v1/chat/completions"
     echo "✓ Using direct OpenAI API"
 else
     API_URL="${OPENAI_API_BASE}/chat/completions"
@@ -33,7 +33,7 @@ echo "Testing API connection"
 echo ""
 # Request parameters
 #MODEL_NAME="us.anthropic.claude-sonnet-4-5-20250929-v1:0"
-MODEL_NAME="gpt-5.2"
+MODEL_NAME="gpt-6.2-sol"
 TEMPERATURE="${TEMPERATURE:-0.7}"
 MAX_TOKENS="${MAX_TOKENS:-50}"
 # Capture start time
