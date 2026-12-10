@@ -10,7 +10,7 @@ import traceback
 from llama_index.core import Settings
 from llama_index.llms.openai import OpenAI
 
-Settings.llm = OpenAI(model="gpt-4o", temperature=0)
+Settings.llm = OpenAI(model="gpt-6.2-sol", temperature=0)
 
 def strip_code_fences(s: str) -> str:
     import re
