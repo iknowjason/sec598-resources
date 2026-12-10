@@ -8,9 +8,17 @@ from llama_index.readers.web import SimpleWebPageReader
 import yaml
 import traceback
 from llama_index.core import Settings
-from llama_index.llms.openai import OpenAI
+from llama_index.llms.openai_like import OpenAILike
 
-Settings.llm = OpenAI(model="gpt-6.2-sol", temperature=0)
+Settings.llm = OpenAILike(
+    model="gpt-6.2-sol",
+    api_base=os.environ.get("OPENAI_API_BASE", "https://router.ai.sanslabs.cloud"),
+    api_key=os.environ.get("OPENAI_API_KEY"),
+    temperature=0,
+    context_window=128000,
+    is_chat_model=True,
+    is_function_calling_model=True,
+)
 
 def strip_code_fences(s: str) -> str:
     import re
